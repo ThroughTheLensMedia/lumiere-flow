@@ -1,6 +1,6 @@
 # Lumière Flow — Beta Install Guide
 
-**Version:** v1.6.0-beta · **Platform:** macOS (Apple Silicon + Intel)
+**Version:** v1.7.0-beta · **Platform:** macOS (Apple Silicon)
 **Contact / feedback:** support@throughthelens.media or [GitHub Issues](https://github.com/ThroughTheLensMedia/lumiere-flow/issues)
 
 ---
@@ -15,40 +15,23 @@ Because this is a beta and **not an official App Store app**, two things are dif
 
 ---
 
-## Before You Install
+## Install the App — Nothing Else Needed
 
-Lumière Flow requires three command-line tools. Install them once with [Homebrew](https://brew.sh):
+Everything the app needs (database, metadata engine, video tools) is built in. No Homebrew, no Terminal, no separate installs.
 
-```bash
-brew install postgresql@16 exiftool rclone
-```
-
-> If you don't have Homebrew: paste `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` into Terminal and follow the prompts.
-
-**rclone is optional** — only needed if you plan to use Google Drive delivery or NAS archiving. You can skip it and add it later.
-
----
-
-## Install the App
-
-1. Download **Lumiere Flow.app** from the GitHub release page.
-2. Drag it to your **Applications** folder.
+1. Download the **.dmg** from the [latest release](https://github.com/ThroughTheLensMedia/lumiere-flow/releases/latest).
+2. Open it and drag **Lumiere Flow** to your **Applications** folder.
 3. **First launch — Gatekeeper warning:** macOS will block the app because it isn't notarized yet (notarization is coming post-beta).
 
-   **To open it:**
-   - Right-click `Lumiere Flow.app` → **Open** → click **Open** in the dialog.
-   - You only need to do this once. After the first open, it launches normally.
+   **To open it:** right-click `Lumiere Flow.app` → **Open** → click **Open** in the dialog. One time only — after that it launches normally.
 
-   Alternatively, run this in Terminal:
-   ```bash
-   xattr -cr /Applications/Lumiere\ Flow.app
-   ```
+> **Optional, power users only:** Google Drive delivery and NAS archiving use `rclone` (`brew install rclone` + your own remote config). Everything else works without it.
 
 ---
 
 ## First Launch
 
-The app starts a local web server and opens in your default browser at `http://localhost:3000`.
+The app opens its own window and starts its built-in local services (first launch takes ~15 seconds while the database initializes). Everything runs on your Mac — nothing is uploaded anywhere.
 
 A **setup wizard** will appear. It walks you through configuration, then a quick beta orientation (your workflow order + how to send feedback). The config steps:
 
