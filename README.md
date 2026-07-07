@@ -1,7 +1,17 @@
 # Lumière Flow — Beta Install Guide
 
-**Version:** v1.5.1-dev · **Platform:** macOS (Apple Silicon + Intel)
-**Contact / feedback:** [GitHub Issues](https://github.com/ThroughTheLensMedia/lumiere-flow/issues)
+**Version:** v1.6.0-beta · **Platform:** macOS (Apple Silicon + Intel)
+**Contact / feedback:** support@throughthelens.media or [GitHub Issues](https://github.com/ThroughTheLensMedia/lumiere-flow/issues)
+
+---
+
+## Why You're Here
+
+You're testing Lumière Flow before its public release — a local-first photo & video workflow app for professional photographers (ingest → cull → tag → deliver). Your job: use it on real work and tell us what's confusing, broken, or missing.
+
+Because this is a beta and **not an official App Store app**, two things are different:
+- macOS will warn you on first launch (the app isn't Apple-notarized yet) — the fix is a one-time right-click → Open, covered below.
+- Updates arrive automatically inside the app — no re-downloading.
 
 ---
 
@@ -40,7 +50,7 @@ brew install postgresql@16 exiftool rclone
 
 The app starts a local web server and opens in your default browser at `http://localhost:3000`.
 
-A **setup wizard** will appear. It has four steps:
+A **setup wizard** will appear. It walks you through configuration, then a quick beta orientation (your workflow order + how to send feedback). The config steps:
 
 ### Step 1 — Working Drive
 Choose where Lumière stores your photos and exports.
@@ -60,8 +70,24 @@ To get one:
 
 You can skip this step and add the key later under **Settings → AI Configuration**.
 
-### Step 4 — Done
-The app finishes first-launch setup and opens the Library. Setup takes about 10–15 seconds (database initialization).
+### Step 4 — Beta orientation
+Two quick info screens: the recommended workflow order and how to send feedback. You can revisit them any time via **Beta Guide** in the sidebar.
+
+---
+
+## Your First Session — Do These In Order
+
+The app works best when each step feeds the next. Don't skip ahead.
+
+1. **Install & open** the app (Gatekeeper right-click → Open, above).
+2. **Complete the setup wizard** — working drive, password, Gemini key.
+3. **Ingest a small test set first** — one SD card or a folder of 50–100 photos. Confirm thumbnails appear in the Library.
+4. **Cull in the Review Queue** — approve/reject with the keyboard shortcuts below. Try Auto-Cull or Pre-Cull on a burst set.
+5. **Tag & organize** — run Smart Scan for AI tags, assign a project, set your IPTC defaults in Settings.
+6. **Export** — hand off approved shots to Lightroom with an export preset, or send a client gallery.
+7. **Send feedback** — sidebar → **Send Feedback**, or email **support@throughthelens.media**. Attach `~/Library/Logs/LumiereFlow/api.log` if something broke.
+
+Once that loop works on a test set, run it on a real shoot.
 
 ---
 
@@ -94,12 +120,7 @@ Ingest (SD card / SSD / drag-drop)
 
 | # | Issue | Workaround |
 |---|-------|-----------|
-| KI-1 | Side-by-side compare view is built but not fully tested | Avoid for now |
-| KI-2 | Library can feel sluggish with 5,000+ assets (no virtualized grid yet) | Use project filters to narrow the view |
-| KI-3 | Orphaned tag cleanup button visible but not wired up | Ignore — no data loss |
 | KI-4 | App is unsigned — Gatekeeper warning on first launch | Right-click → Open (one time only) |
-| KI-5 | AI decisions don't show confidence scores | Review AI results manually |
-| KI-6 | No IPTC batch editor (caption, copyright, creator) | Edit metadata in Lightroom after handoff |
 
 ---
 
@@ -117,11 +138,10 @@ Ingest (SD card / SSD / drag-drop)
 
 ## Giving Feedback
 
-Please report bugs and feature requests at:
-**https://github.com/ThroughTheLensMedia/lumiere-flow/issues**
+Easiest: click **Send Feedback** in the app sidebar — it opens an email to **support@throughthelens.media** with the app version prefilled. You can also file at [GitHub Issues](https://github.com/ThroughTheLensMedia/lumiere-flow/issues).
 
-When filing a bug, include:
+When reporting a bug, include:
 - What you were doing
 - What you expected vs. what happened
 - Any error messages visible in the app
-- macOS version + whether you're on Apple Silicon or Intel
+- The log file: `~/Library/Logs/LumiereFlow/api.log` (Settings → Help & Feedback → Reveal, or Finder → Go → Go to Folder)
